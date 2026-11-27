@@ -809,6 +809,7 @@ footer{
       </div>
       <div class="result-count" id="resultCount"></div>
     </div>
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:16px"><button type="button" class="btn-copy" data-shuffle="all">Cambiar textos al azar</button><span id="shuffleStatus" role="status" aria-live="polite" style="font-size:12px;color:var(--text-dim)"></span></div>
     <div class="filter-pills" id="filterPills" aria-label="Categorías"></div>
     <div class="product-grid" id="container"></div>
   </section>
@@ -830,6 +831,85 @@ footer{
 
 <script>
 const data = [
+  {
+    "name": "Cemento de contacto Africano",
+    "cat": "tecnico",
+    "ref": "CEM-AFR",
+    "foto": "assets/adhesivos/CEM-AFR.png",
+    "fotoReferencia": true,
+    "fotoFit": "contain",
+    "precio": "49.99",
+    "categoria": "Materiales y adhesivos",
+    "estado": "Nuevo",
+    "tags": [
+      "cemento de contacto",
+      "adhesivo Africano",
+      "pegamento de contacto",
+      "adhesivos Quito",
+      "Africano"
+    ],
+    "skus": [
+      "CEM-AFR"
+    ],
+    "tip": "Precio tomado de la imagen: $49,99. Confirma el contenido del envase y la compatibilidad de uso; no se ha indicado un volumen.",
+    "facts": "Marca: Africano. Precio: $49,99 por el envase anunciado. Consulta el contenido y la compatibilidad con los materiales de tu proyecto.",
+    "delivery": "Retiro en Versalles N21-157 y San Gregorio, Santa Clara. Consulta opciones de entrega.",
+    "quotes": [
+      "Cuéntanos qué materiales vas a pegar y cuántos envases necesitas para confirmar disponibilidad.",
+      "Indícanos el uso que le vas a dar y la cantidad que necesitas para preparar tu pedido.",
+      "Consulta la presentación y disponibilidad antes de comprar. Te atendemos por WhatsApp."
+    ],
+    "variants": [
+      [
+        "Cemento de contacto Africano",
+        "Cemento de contacto Africano para tus trabajos de pegado. Consulta si es adecuado para los materiales que vas a unir."
+      ],
+      [
+        "Adhesivo de contacto Africano",
+        "Si necesitas un adhesivo de contacto, consulta la presentación Africano de la imagen."
+      ],
+      [
+        "Cemento Africano para trabajos de pegado",
+        "Antes de elegir el adhesivo, confirma qué materiales vas a unir y revisa las indicaciones del fabricante."
+      ],
+      [
+        "Cemento Africano disponible en Quito",
+        "Encuentra cemento de contacto de marca Africano en CREA Alfombras & Pisos, sector Santa Clara."
+      ],
+      [
+        "Pegamento de contacto marca Africano",
+        "Consulta el cemento de contacto Africano para el trabajo de pegado que tienes pendiente."
+      ],
+      [
+        "Adhesivo Africano para tu proyecto",
+        "Indícanos qué materiales requiere tu proyecto para revisar la compatibilidad del cemento de contacto."
+      ],
+      [
+        "Cemento de contacto: marca Africano",
+        "El envase anunciado corresponde a cemento de contacto Africano. Confirma su contenido antes de comprar."
+      ],
+      [
+        "Africano: adhesivo de contacto",
+        "Organiza los materiales de tu trabajo consultando la presentación y disponibilidad del adhesivo Africano."
+      ],
+      [
+        "Cemento de contacto Africano en Santa Clara",
+        "Consulta cemento de contacto Africano en nuestro local de Versalles y San Gregorio, Quito."
+      ],
+      [
+        "Cemento Africano: consulta presentación",
+        "Revisa la presentación del adhesivo Africano antes de calcular cuántos envases necesitas."
+      ],
+      [
+        "Cemento de contacto para tu próximo trabajo",
+        "Para elegir el cemento de contacto, cuéntanos qué superficies quieres pegar."
+      ],
+      [
+        "Adhesivo de contacto Africano para tu pedido",
+        "Consulta el adhesivo de contacto Africano y la cantidad de envases que necesitas para tu trabajo."
+      ]
+    ]
+  },
   {
     "name": "Piso flotante",
     "cat": "tecnico",
@@ -2170,10 +2250,12 @@ function publicationCount(p){
   return p.variants.length * p.quotes.length;
 }
 
+const manualOffsets = new Map();
+
 function publicationFor(p, day){
   const total = publicationCount(p);
   const offset = Array.from(p.ref).reduce((sum, letter) => sum + letter.charCodeAt(0), 0);
-  const index = (((day + offset) % total) + total) % total;
+  const index = (((day + offset + (manualOffsets.get(p.ref) || 0)) % total) + total) % total;
   const angle = index % p.variants.length;
   const style = (Math.floor(index / p.variants.length) + angle) % p.quotes.length;
   const [headline, excerpt] = p.variants[angle];
@@ -2268,6 +2350,7 @@ data.forEach((p, i) => {
       </div>
       <div class="pmodal-body">
         ${p.fotoReferencia ? `<figure class="reference-photo"><img src="${esc(p.foto)}" alt="${esc(p.name)}" loading="lazy"><figcaption>Imagen de referencia · <a href="${esc(p.foto)}" download>Descargar foto</a></figcaption></figure>` : ''}
+        <button type="button" class="btn-copy" data-shuffle="${p.ref}" style="margin-bottom:16px">Cambiar este texto al azar</button>
         <div class="pub-meta">
           ${priceHtml}
           <dl class="spec-list">
@@ -2317,10 +2400,14 @@ data.forEach((p, i) => {
 containerEl.innerHTML = gridHtml;
 modalsRootEl.innerHTML = modalsHtml;
 
-function refreshDailyText(){
+function refreshDailyText(force = false){
   const now = new Date();
   const day = publicationDay(now);
-  if (day === shownDay) return;
+  if (day === shownDay && force !== true) return;
+  if (day !== shownDay) {
+    manualOffsets.clear();
+    document.getElementById('shuffleStatus').textContent = '';
+  }
   shownDay = day;
   showDailyDate(now);
   data.forEach(p => {
@@ -2337,6 +2424,20 @@ function refreshDailyText(){
     });
   });
 }
+document.addEventListener('click', event => {
+  const button = event.target.closest('[data-shuffle]');
+  if (!button) return;
+  refreshDailyText();
+  const selected = button.dataset.shuffle;
+  data.filter(p => selected === 'all' || p.ref === selected).forEach(p => {
+    const total = publicationCount(p);
+    const step = 1 + Math.floor(Math.random() * (total - 1));
+    manualOffsets.set(p.ref, ((manualOffsets.get(p.ref) || 0) + step) % total);
+  });
+  refreshDailyText(true);
+  document.getElementById('shuffleStatus').textContent = selected === 'all'
+    ? 'Textos aleatorios actualizados para todos los productos.' : 'Texto aleatorio actualizado para este producto.';
+});
 setInterval(refreshDailyText, 30000);
 window.addEventListener('focus', refreshDailyText);
 document.addEventListener('visibilitychange', refreshDailyText);
