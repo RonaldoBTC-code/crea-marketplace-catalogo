@@ -262,23 +262,6 @@ body{
   color:var(--text-dim);
 }
 
-.sku-rows{ display:flex; flex-direction:column; gap:6px; }
-.sku-row{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-  background:var(--surface-soft);
-  border:1px solid var(--line);
-  border-radius:var(--radius-sm);
-  padding:9px 10px 9px 12px;
-}
-.sku-code{
-  font-family:var(--font-mono);
-  font-size:13px;
-  color:var(--text);
-  word-break:break-word;
-}
 .icon-copy-btn{
   background:var(--surface-soft-2);
   border:1px solid var(--line);
@@ -364,19 +347,6 @@ body{
   width:150px;
 }
 .nav-search input::placeholder{ color:var(--on-navy-dim); }
-.nav-cta{
-  background:var(--gold);
-  color:var(--on-gold);
-  font-family:var(--font-body);
-  font-weight:700;
-  font-size:13px;
-  padding:9px 18px;
-  border-radius:6px;
-  text-decoration:none;
-  white-space:nowrap;
-  transition:filter .15s, transform .15s;
-}
-.nav-cta:hover{ filter:brightness(1.08); transform:translateY(-1px); }
 .nav-burger{
   display:inline-flex;
   background:none;
@@ -534,16 +504,10 @@ body{
 }
 .product-foot{
   display:flex;
-  justify-content:space-between;
+  justify-content:flex-end;
   align-items:center;
   padding-top:12px;
   border-top:1px solid var(--surface-soft-2);
-}
-.product-ref{
-  font-family:var(--font-mono);
-  font-size:10.5px;
-  color:var(--text-faint);
-  letter-spacing:0.4px;
 }
 .product-see{
   display:inline-flex;
@@ -644,20 +608,11 @@ body{
   border-top:1px solid var(--line);
   background:var(--surface-soft);
   display:flex;
-  justify-content:space-between;
+  justify-content:flex-end;
   align-items:center;
   gap:12px;
   flex-shrink:0;
 }
-.pmodal-footer p{
-  margin:0;
-  font-size:11.5px;
-  color:var(--text-faint);
-  display:flex;
-  align-items:center;
-  gap:6px;
-}
-.pmodal-footer p svg{ width:14px; height:14px; flex-shrink:0; }
 .pmodal-copy-all{
   background:var(--accent);
   color:#FFF9EA;
@@ -775,14 +730,12 @@ footer{
     <nav class="nav-links">
       <a href="#catalogo">Catálogo</a>
       <a href="#filterPills">Categorías</a>
-      <a href="https://wa.me/593969484145" target="_blank" rel="noopener">Contacto</a>
     </nav>
     <div class="nav-actions">
       <div class="nav-search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
         <input id="search" type="text" placeholder="Buscar: piso, caucho, aplanadora…" aria-label="Buscar productos" autocomplete="off">
       </div>
-      <a class="nav-cta" href="https://wa.me/593969484145" target="_blank" rel="noopener">WhatsApp</a>
       <button class="nav-burger" aria-label="Menú" id="navBurger">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
@@ -819,7 +772,7 @@ footer{
 
 <footer>
   <img class="footer-logo" src="assets/brand/crea-logo-blanco.png" alt="CREA Alfombras &amp; Pisos">
-  <span>CREA Alfombras &amp; Pisos — Versalles N21-157 y San Gregorio, Quito · WhatsApp 0969 484 145</span>
+  <span>CREA Alfombras &amp; Pisos — Versalles N21-157 y San Gregorio, Quito</span>
 </footer>
 
 
@@ -848,16 +801,13 @@ const data = [
       "adhesivos Quito",
       "Africano"
     ],
-    "skus": [
-      "CEM-AFR"
-    ],
     "tip": "Precio tomado de la imagen: $49,99. Confirma el contenido del envase y la compatibilidad de uso; no se ha indicado un volumen.",
     "facts": "Marca: Africano. Precio: $49,99 por el envase anunciado. Consulta el contenido y la compatibilidad con los materiales de tu proyecto.",
     "delivery": "Retiro en Versalles N21-157 y San Gregorio, Santa Clara. Consulta opciones de entrega.",
     "quotes": [
       "Cuéntanos qué materiales vas a pegar y cuántos envases necesitas para confirmar disponibilidad.",
       "Indícanos el uso que le vas a dar y la cantidad que necesitas para preparar tu pedido.",
-      "Consulta la presentación y disponibilidad antes de comprar. Te atendemos por WhatsApp."
+      "Consulta la presentación y la disponibilidad antes de comprar."
     ],
     "variants": [
       [
@@ -925,9 +875,6 @@ const data = [
       "piso para interiores",
       "pisos Quito",
       "acabados"
-    ],
-    "skus": [
-      "PISO-FLOT"
     ],
     "tip": "Confirma material, espesor, color, cobertura por caja y precio por m².",
     "color": "Por definir",
@@ -1004,9 +951,6 @@ const data = [
       "caucho en rollo",
       "revestimiento de piso",
       "pisos Quito"
-    ],
-    "skus": [
-      "CAUCHO-MOQ"
     ],
     "tip": "Confirma la textura, la unidad de venta y las medidas de la referencia elegida.",
     "color": "Por definir",
@@ -1085,9 +1029,6 @@ const data = [
       "alquiler maquinaria",
       "maquinaria Quito"
     ],
-    "skus": [
-      "COMP-ALQ"
-    ],
     "tip": "Confirma el modelo, la tarifa, el depósito si aplica y las condiciones de transporte.",
     "facts": "Consulta la tarifa, la disponibilidad y las condiciones de entrega y devolución.",
     "variants": [
@@ -1160,9 +1101,6 @@ const data = [
       "alfombra moderna",
       "alfombra 120x170",
       "tapete decorativo"
-    ],
-    "skus": [
-      "ALF-DEC-120-001"
     ],
     "tip": "Usa fotos del diseño que se entregará y confirma su disponibilidad.",
     "color": "Por definir",
@@ -1239,9 +1177,6 @@ const data = [
       "shower curtain",
       "cortina impermeable"
     ],
-    "skus": [
-      "CORT-BAN-PEVA-180-001"
-    ],
     "tip": "Confirma el estampado y la foto del modelo seleccionado.",
     "color": "Por definir",
     "facts": "Material: PEVA. Medida: 180 × 180 cm. Incluye 12 ganchos.",
@@ -1316,12 +1251,6 @@ const data = [
       "alfombra para negocios",
       "alfombra de entrada",
       "alfombra a medida"
-    ],
-    "skus": [
-      "ALF-PUB-LOGO-HT-001",
-      "ALFPUB-CREA-001 (estándar)",
-      "ALFPUB-CREA-002 (con bordes)",
-      "ALFPUB-CREA-003 (premium)"
     ],
     "tip": "La foto muestra un ejemplo de personalización. Confirma el diseño y el precio real.",
     "aliases": [
@@ -1402,13 +1331,6 @@ const data = [
       "grass sintético",
       "césped terraza"
     ],
-    "skus": [
-      "CESP-ART-VRD-001",
-      "CSPED-PAR-001 (pared/vertical)",
-      "CSPED-PAT-002 (patio exterior)",
-      "CSPED-INT-003 (interior)",
-      "CSPED-BAS-004 (básico jardín)"
-    ],
     "tip": "Confirma la referencia para pared, patio, interior o jardín y el precio por m².",
     "aliases": [
       "CSPED-MULTI",
@@ -1488,11 +1410,6 @@ const data = [
       "césped decorativo",
       "pasto artificial colores"
     ],
-    "skus": [
-      "CESP-15MM-001 (estándar)",
-      "CESP-20MM-002 (premium)",
-      "CESP-COL-003 (color especial)"
-    ],
     "tip": "Verifica el precio por m² y los tonos de cada presentación antes de publicar.",
     "color": "Por definir",
     "facts": "15 mm a $6,99 por m² y 20 mm a $9,99 por m². No requiere riego ni corte.",
@@ -1567,12 +1484,6 @@ const data = [
       "camino de alfombra",
       "caminos para sala",
       "caminos para eventos"
-    ],
-    "skus": [
-      "CAM-RES-001 (residencial)",
-      "CAM-COM-002 (comercial)",
-      "CAM-EVE-003 (eventos)",
-      "CAM-CUST-004 (personalizado)"
     ],
     "tip": "Confirma el ancho y el precio real por metro lineal.",
     "color": "Por definir",
@@ -1649,12 +1560,6 @@ const data = [
       "alfombra para sala",
       "alfombra instalada"
     ],
-    "skus": [
-      "APP-STD-001 (estándar)",
-      "APP-PRE-002 (premium)",
-      "APP-INST-003 (con instalación)",
-      "APP-COM-004 (oficina/comercial)"
-    ],
     "tip": "Separa el precio del material y de la instalación al cotizar.",
     "color": "Por definir",
     "facts": "Venta por m². Consulta texturas e instalación disponible en Quito.",
@@ -1730,16 +1635,7 @@ const data = [
       "rollo de tapizón",
       "piso para eventos"
     ],
-    "skus": [
-      "TAP-ROJO-001",
-      "TAP-AZUL-002",
-      "TAP-AMAR-003",
-      "TAP-GRIS-004",
-      "TAP-NEGR-005",
-      "TAP-CUST-006 (color especial)",
-      "TAP-GRS-M2-001"
-    ],
-    "tip": "Confirma el ancho, color y SKU del rollo elegido. Las fotos son muestras.",
+    "tip": "Confirma el ancho y el color del rollo elegido. Las fotos son muestras.",
     "fotoReferencia": true,
     "aliases": [
       "TAP-GRS",
@@ -1818,10 +1714,6 @@ const data = [
       "revestimiento de piso",
       "moqueta industrial"
     ],
-    "skus": [
-      "PVC-MON-GR-001 (por metro)",
-      "PVC-MON-ROLL-002 (rollo completo 15ml)"
-    ],
     "tip": "Confirma el precio vigente, el color y la presentación del rollo.",
     "foto": "assets/textiles/PVC-MON.png",
     "color": "Por definir",
@@ -1896,11 +1788,6 @@ const data = [
       "renovación de orillas",
       "restauración de alfombras",
       "costura de alfombras"
-    ],
-    "skus": [
-      "SERV-ORI-001 (orillado básico, 1 lado)",
-      "SERV-ORI-002 (orillado completo, 4 lados)",
-      "SERV-REP-ORI-003 (reparación + orillado)"
     ],
     "tip": "Confirma el trabajo, el color del hilo y el tiempo de entrega.",
     "foto": "assets/textiles/SERV-ORI.png",
@@ -1977,11 +1864,6 @@ const data = [
       "muro verde artificial",
       "jardinería vertical"
     ],
-    "skus": [
-      "JARD-VERT-MED-001",
-      "JARD-VERT-TROP-002",
-      "JARD-VERT-HEL-003"
-    ],
     "tip": "La foto muestra una referencia. Confirma el diseño antes de publicar una variante.",
     "foto": "assets/textiles/JARD-VERT.png",
     "color": "Por definir",
@@ -2056,10 +1938,6 @@ const data = [
       "tapete atrapasuciedad",
       "piso pvc entrada",
       "musgo pvc"
-    ],
-    "skus": [
-      "MUSGO-PVC-001 (por metro lineal)",
-      "MUSGO-PVC-ROLL-002 (rollo completo 12ml)"
     ],
     "tip": "Confirma el color en stock; la foto muestra la textura de referencia.",
     "foto": "assets/textiles/MUSGO-PVC.png",
@@ -2136,10 +2014,6 @@ const data = [
       "alfombra antideslizante ascensor",
       "alfombra personalizada edificio",
       "seguridad ascensor"
-    ],
-    "skus": [
-      "ALF-ASC-001 (estándar)",
-      "ALF-ASC-002 (con logo/nombre)"
     ],
     "tip": "Confirma el color y si el pedido llevará nombre o logo. La foto no muestra personalización.",
     "fotoReferencia": true,
@@ -2263,7 +2137,7 @@ function publicationFor(p, day){
     : style === 2 ? 'Cotiza: ' + headline : headline;
   const color = p.color ? (p.colorLabel || 'Color') + ': por definir.' : '';
   const lines = [excerpt, '', p.facts + (color ? ' ' + color : ''), '', p.quotes[style], '',
-    'Quito.' + (p.delivery ? ' ' + p.delivery : ''), 'WhatsApp: 0969 484 145.'];
+    'Quito.' + (p.delivery ? ' ' + p.delivery : '')];
   return { title, excerpt, lines, description: lines.join('\n') };
 }
 
@@ -2311,10 +2185,6 @@ data.forEach((p, i) => {
   const descHtml = descriptionHtml(publication.lines);
   const tagsRaw = p.tags.join(', ');
   const tagsHtml = p.tags.map(t => `<span class="chip">${esc(t)}</span>`).join('');
-  const skuHtml = p.skus.map(s => {
-    const clean = s.split(' (')[0];
-    return `<div class="sku-row"><span class="sku-code">${esc(s)}</span><button class="icon-copy-btn" data-copy="${encodeURIComponent(clean)}" aria-label="Copiar SKU" title="Copiar SKU">${COPY_ICON}</button></div>`;
-  }).join('');
 
   const thumbCardHtml = p.foto
     ? `<div class="product-thumb"><img src="${esc(p.foto)}" alt="${esc(p.name)}" loading="lazy"${p.fotoFit === 'contain' ? ' class="photo-contain"' : ''}><span class="product-badge" style="--accent:${meta.color}">${ICONS[p.cat]}${meta.label}</span></div>`
@@ -2327,7 +2197,6 @@ data.forEach((p, i) => {
       <h3 class="product-title">${esc(p.name)}</h3>
       <p class="product-excerpt">${esc(publication.excerpt)}</p>
       <div class="product-foot">
-        <span class="product-ref">REF. ${esc(p.ref)}</span>
         <button class="product-see" type="button">Ver anuncio
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </button>
@@ -2371,15 +2240,10 @@ data.forEach((p, i) => {
         </div>
 
         <details class="extra-details">
-          <summary>Etiquetas, SKU y notas</summary>
+          <summary>Etiquetas y notas</summary>
         <div class="field">
           <div class="field-head"><span>Etiquetas de producto</span><button class="btn-copy" data-copy="${encodeURIComponent(tagsRaw)}">${COPY_ICON} Copiar todas</button></div>
           <div class="chip-wrap">${tagsHtml}</div>
-        </div>
-
-        <div class="field" style="margin-bottom:14px;">
-          <div class="field-head"><span>SKU</span></div>
-          <div class="sku-rows">${skuHtml}</div>
         </div>
 
         <div class="tip-note">
@@ -2388,7 +2252,6 @@ data.forEach((p, i) => {
         </details>
       </div>
       <div class="pmodal-footer">
-        <p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg> REF. ${esc(p.ref)}</p>
         <button class="pmodal-copy-all" data-daily-copy="description" data-copy="${encodeURIComponent(descRaw)}">
           ${COPY_ICON} Copiar descripción
         </button>
